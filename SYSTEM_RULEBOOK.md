@@ -22,8 +22,9 @@ Software installed on this machine is an invited guest. No application, daemon, 
 2. **Existence $\neq$ Execution**: Having a package installed on the NVMe drive confers zero permission for that package to place a running process in memory.
 3. **Ban on Idle Pollers**: Applications must not install background check daemons, update polling trays, or telemetry collectors that run 24/7. Updates are performed deliberately via `pacman` / `yay`.
 4. **User-Authorized Continuous Background Services (Exceptions)**:
-   Any continuous 24/7 background daemon running on this machine requires explicit user designation in this Rulebook. Currently, the following exception is authorized:
+   Any continuous 24/7 background daemon running on this machine requires explicit user designation in this Rulebook. Currently, the following exceptions are authorized:
    - **`obsidian-telegram-bot.service`**: Continuous headless automation bot managing vault ingestion via Telegram API. Exempted from idle auto-termination.
+   - **`kdeconnect.service` (`kdeconnectd`)**: Continuous cross-device synchronization daemon managing persistent phone pairing, wireless file browsing, SMS, notifications, and clipboard synchronization. Protected by systemd `Restart=always`. Strictly exempted from idle auto-termination and process killing.
 
 ### RULE 2: The Strict On-Demand Lifecycle Protocol
 Every non-core application must adhere to the three-stage lifecycle:

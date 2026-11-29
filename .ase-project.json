@@ -28,7 +28,8 @@
     "All alerting via local webhook/Telegram only",
     "Enforce Arch Linux On-Demand System Rulebook (SYSTEM_RULEBOOK.md)",
     "All background services must be strictly on-demand with clean exit cleanup",
-    "Single-responsibility subsystems: firewalld, https-timesync, tlp"
+    "Single-responsibility subsystems: firewalld, https-timesync, tlp",
+    "Always start every task response with an explicit estimated completion time (e.g., ⏱️ **Estimated Time**: ~X minutes)."
   ],
   "architecture_patterns": [
     "Collector-processor-alert-dashboard pipeline",
@@ -86,7 +87,10 @@
     "Never claim system is 'error-free' - only report verified state",
     "Never install packages without explicit confirmation",
     "Never enable unsolicited boot or background daemons",
-    "Never bypass D-Bus circuit breakers or autostart shields"
+    "Never bypass D-Bus circuit breakers or autostart shields",
+    "Never commit or push code without passing gitleaks protect --staged secret audit",
+    "Never rely on fragile regex linters when ast-grep (sg) AST rules can be enforced",
+    "Never output verbose unsolicited recaps, exhaustive changelogs, or repetitive summaries that waste tokens — mention ONLY the most critical points unless explicitly asked"
   ],
   "preferred_patterns": [
     "Use dataclasses + type hints for all metric schemas",
@@ -95,7 +99,15 @@
     "Use threading for CPU-bound collectors (psutil, sensors)",
     "Prefer /sys and /proc reads over shell commands",
     "Batch SQLite writes, use WAL mode",
-    "Implement circuit breakers for flaky data sources"
+    "Implement circuit breakers for flaky data sources",
+    "Use gitleaks (gitleaks protect --staged) for zero secret leakage verification before committing or pushing",
+    "Use ast-grep (sg scan) for structural AST-level syntax rules rather than regex linters",
+    "Use just (justfile) for deterministic project verification and task runs",
+    "Use adr-tools (adr new) and D2 (d2) for all architectural decision records and C4 system diagrams",
+    "Use TypeSpec (tsp compile) for contract-first API development and OpenAPI 3.1 generation",
+    "Use vl-convert (vl-convert vl2svg) and Typst CeTZ for declarative standalone vector charts",
+    "Use Typst (typst compile) exclusively for any research paper or scientific document",
+    "Practice extreme token economy: keep responses concise, high-signal, and directly answer user requests without unprompted changelogs or filler"
   ],
   "agent_skills": {
     "directory": "/home/thor/skiils",
